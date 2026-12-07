@@ -35,9 +35,17 @@ jobs:
         env:
           NEXT_PUBLIC_PV_ENABLED: 'true'
           NEXT_PUBLIC_ADS_ENABLED: 'false'
+      - run: npm run test:seo -- preview
       - run: npm run test:e2e
         env:
           NEXT_PUBLIC_PV_ENABLED: 'true'
+      - name: Build and check production SEO output with a test origin
+        run: |
+          npm run build
+          npm run test:seo -- "$NEXT_PUBLIC_SITE_URL"
+        env:
+          NEXT_PUBLIC_SITE_URL: 'https://fixture.paytools-ci.net'
+          NEXT_PUBLIC_ADS_ENABLED: 'false'
       - name: Build isolated Umami tracker test preview
         run: npm run build
         env:
