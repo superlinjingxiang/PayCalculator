@@ -5,6 +5,18 @@ import SalaryCalculator from "@/components/SalaryCalculator";
 afterEach(cleanup);
 
 describe("SalaryCalculator", () => {
+  it("prefills the example, focuses the editable salary, and uses the edited value", () => {
+    render(<SalaryCalculator exampleMonthlyGross={30000} />);
+    const salary = screen.getByLabelText("税前月薪（元）");
+    fireEvent.click(screen.getByRole("button", { name: "填入示例月薪 30,000 元" }));
+    expect(salary).toHaveValue("30000");
+    expect(salary).toHaveFocus();
+    expect(screen.queryByRole("region", { name: "计算结果" })).not.toBeInTheDocument();
+    fireEvent.change(salary, { target: { value: "8000" } });
+    fireEvent.click(screen.getByRole("button", { name: "计算工资" }));
+    expect(screen.getByLabelText("全年个人缴费")).toHaveTextContent("16,800.00");
+  });
+
   it("clears all unverified regional rates and restores Shanghai presets on return", () => {
     render(<SalaryCalculator />);
     fireEvent.change(screen.getByLabelText("税前月薪（元）"), { target: { value: "8000" } });

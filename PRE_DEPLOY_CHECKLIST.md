@@ -19,7 +19,8 @@
 ## 安全与发布
 
 - [ ] 获取并配置有效 HTTPS 证书及自动续期，确认 HTTP 跳转 HTTPS。
-- [ ] 在构建时设置真实 `NEXT_PUBLIC_SITE_URL`，检查 canonical、robots 和 sitemap 均使用正式域名。
+- [ ] 在构建时设置真实 `NEXT_PUBLIC_SITE_URL`。发布后用正式 HTTPS 地址请求首页和工具页，确认返回 200、响应头没有预览的 `X-Robots-Tag: noindex`、页面没有 `noindex`，canonical 指向各自的正式 URL。预览继续保留禁止抓取和索引的设置。
+- [ ] 确认正式 `/robots.txt` 允许抓取并指向正式 `/sitemap.xml`；sitemap 仅列出正式站返回 200 且允许索引的页面。验证百度和 Google 站点后再提交，并留存提交与收录结果。
 - [ ] 运行 `npm ci`、`npm run lint`、`npm run typecheck`、`npm run test`、`npm run build`；有 Chrome 的环境再运行 `npm run test:e2e`。
 - [ ] 在真实手机上检查 360px 视口、输入错误、结果表格、键盘操作、404 和无网络后的本地计算。
 - [ ] 检查 Nginx 访问日志权限、轮转、保存期限和备份；日志不得包含工资表单内容。
