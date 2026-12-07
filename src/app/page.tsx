@@ -4,8 +4,8 @@ import SalaryCalculator from "@/components/SalaryCalculator";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "2026工资到手多少？逐月税后工资估算",
-  "选择中国大陆省市，输入税前月薪，按累计预扣法查看 2026 年每月个税、五险一金个人缴费和全年到手估算。上海自动政策已核对，其他城市手动填写地方参数。",
+  "2026税后工资计算器｜五险一金、个税与到手月薪",
+  "选城市、输入税前月薪，查看 2026 年个人社保、公积金、累计预扣个税和每月到手工资。地方参数按页面提示使用或填写，工资在浏览器内计算。",
   "/",
 );
 
@@ -35,7 +35,7 @@ export default function HomePage() {
           <div><p className="eyebrow">开始计算</p><h2 id="calculator-heading">工资税后估算</h2></div>
           <p>先选仅计算个税，或补充五险一金参数得到更完整的结果。</p>
         </div>
-        <SalaryCalculator compactIntro />
+        <SalaryCalculator compactIntro exampleMonthlyGross={30000} />
       </section>
 
       <section className="explainer-section container" aria-labelledby="why-heading">
@@ -45,7 +45,7 @@ export default function HomePage() {
           <article className="info-card"><span className="card-number">02</span><h3>再算累计个税</h3><p>预扣个税按本单位当年累计收入与扣除计算。随着累计应纳税所得额变化，月份之间的税款也会变化。</p></article>
           <article className="info-card"><span className="card-number">03</span><h3>核对政策版本</h3><p>全国省市都可选择。上海已核实的上下半年基数分开处理；其他地区的个人比例和基数由你根据当地政策填写。</p></article>
         </div>
-        <div className="source-strip"><Link href="/shanghai-salary-calculator/">上海税后工资与7月调基</Link><Link href="/policy-sources/">查看政策来源 <span aria-hidden="true">→</span></Link></div>
+        <div className="source-strip"><Link href="/shanghai-salary-calculator/">上海五险一金与税后工资计算器</Link><Link href="/policy-sources/">查看政策来源 <span aria-hidden="true">→</span></Link></div>
         <div className="home-editorial">
           <section aria-labelledby="home-policy-heading">
             <h2 id="home-policy-heading">2026 年采用哪些规则？</h2>
@@ -55,6 +55,8 @@ export default function HomePage() {
           </section>
           <section aria-labelledby="home-faq-heading">
             <h2 id="home-faq-heading">常见问题</h2>
+            <h3>税前月薪 3 万，到手多少？</h3>
+            <p>同样是税前 30,000 元，到手也不一定相同。先按参保地和单位实际申报基数算个人社保、公积金，再扣当月预扣的个税。想和工资条对照，选参保城市、填写月薪，按工资条核对两项基数与公积金比例，再看对应月份，不能把 1 月的结果当成全年每个月的结果。</p>
             <h3>为什么月薪相同，每月个税还会变化？</h3>
             <p>每月重新计算当年累计应纳税所得额，再减去已经预扣的税。跨入新税率档时，当月预扣额可能增加。</p>
             <h3>社保和公积金基数能直接填月薪吗？</h3>

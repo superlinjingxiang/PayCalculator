@@ -3,6 +3,21 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 
 describe("build-time site URL", () => {
+  it("blocks crawling on preview and points only at the production sitemap when configured", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.resetModules();
+    const preview = (await import("@/app/robots")).default;
+    expect(preview()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
+
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://paytools.cn");
+    vi.resetModules();
+    const production = (await import("@/app/robots")).default;
+    expect(production()).toEqual({
+      rules: { userAgent: "*", allow: "/" },
+      sitemap: "https://paytools.cn/sitemap.xml",
+    });
+  });
+
   it("keeps the preview sitemap empty including the Shanghai route", async () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
     vi.resetModules();

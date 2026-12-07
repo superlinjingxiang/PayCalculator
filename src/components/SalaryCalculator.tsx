@@ -140,7 +140,7 @@ function InputField({ name, label, value, error, hint, suffix, onChange }: Input
   </div>;
 }
 
-export default function SalaryCalculator({ compactIntro = false }: { compactIntro?: boolean }) {
+export default function SalaryCalculator({ compactIntro = false, exampleMonthlyGross }: { compactIntro?: boolean; exampleMonthlyGross?: number }) {
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<ErrorMap>({});
   const [result, setResult] = useState<SalaryResult | null>(null);
@@ -321,6 +321,10 @@ export default function SalaryCalculator({ compactIntro = false }: { compactIntr
       <form onSubmit={handleSubmit} noValidate>
         <div className={styles.primaryField}>
           <InputField name="monthlyGross" label="税前月薪（元）" value={form.monthlyGross} error={errors.monthlyGross} hint="社保缴纳基数可选择按工资、最低标准或自定义；公积金基数可单独调整。" suffix="元" onChange={changeMonthlyGross} />
+          {exampleMonthlyGross !== undefined && <button type="button" className={styles.exampleButton} onClick={() => {
+            changeMonthlyGross(String(exampleMonthlyGross));
+            document.getElementById(fieldId("monthlyGross"))?.focus();
+          }}>填入示例月薪 {exampleMonthlyGross.toLocaleString("zh-CN")} 元</button>}
         </div>
         <fieldset className={styles.modeGroup}>
           <legend>计算范围</legend>

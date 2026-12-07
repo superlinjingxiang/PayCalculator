@@ -9,6 +9,10 @@ test("required pages and crawler files are served", async ({ page, request }) =>
   }
   const homeHtml = await (await request.get("/")).text();
   const toolHtml = await (await request.get("/salary-calculator/")).text();
+  const shanghaiHtml = await (await request.get("/shanghai-salary-calculator/")).text();
+  expect(homeHtml).toContain("<title>2026税后工资计算器｜五险一金、个税与到手月薪");
+  expect(homeHtml).toContain("税前月薪 3 万，到手多少？");
+  expect(shanghaiHtml).toContain("<title>2026上海五险一金计算器｜税后工资与7月调基");
   for (const html of [homeHtml, toolHtml]) {
     expect(html).toContain("常见问题");
     expect(html).toContain("2026-10-11");
@@ -18,6 +22,17 @@ test("required pages and crawler files are served", async ({ page, request }) =>
   expect((await request.get("/sitemap.xml")).ok()).toBe(true);
   await page.goto("/missing-page/");
   await expect(page.getByRole("heading", { name: /找不到/ })).toBeVisible();
+});
+
+test("the example salary can be edited and calculated", async ({ page }) => {
+  await page.goto("/");
+  const salary = page.getByLabel("税前月薪（元）");
+  await page.getByRole("button", { name: "填入示例月薪 30,000 元" }).click();
+  await expect(salary).toHaveValue("30000");
+  await expect(salary).toBeFocused();
+  await salary.fill("8000");
+  await page.getByRole("button", { name: /计算工资/ }).click();
+  await expect(page.getByLabel("全年个人缴费")).toHaveText("16,800.00");
 });
 
 test("Shanghai page calculates at 360px and explains the July source rules", async ({ page }) => {

@@ -3,8 +3,8 @@ import SalaryCalculator from "@/components/SalaryCalculator";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "上海税后工资计算器2026｜五险一金与7月调基",
-  "输入月薪与个人缴费参数，按2026年上海上下半年社保、公积金规则逐月估算税后工资和累计预扣个税，查看12个月明细及政策依据。",
+  "2026上海五险一金计算器｜税后工资与7月调基",
+  "输入税前月薪，按 2026 年上海上下半年规则查看个人社保、公积金、个税和 12 个月税后工资。可按工资条调整基数和公积金比例。",
   "/shanghai-salary-calculator/",
 );
 
